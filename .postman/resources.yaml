@@ -1,0 +1,20 @@
+workspace:
+  id: d94dc207-7cc2-400e-bf72-677e07fd19cf
+localResources:
+  collections:
+    - ../postman/collections/[Baseline] cse-payment-refund-service-clean-v2
+    - ../postman/collections/[Smoke] cse-payment-refund-service-clean-v2
+    - ../postman/collections/[Contract] cse-payment-refund-service-clean-v2
+  environments:
+    - ../postman/environments/prod.postman_environment.json
+    - ../postman/environments/stage.postman_environment.json
+  specs:
+    - ../specs/openapi.yaml
+cloudResources:
+  collections:
+    ../postman/collections/[Baseline] cse-payment-refund-service-clean-v2: 59128075-9f86425c-e03a-4e47-9462-6747aeb6b2a3
+    ../postman/collections/[Smoke] cse-payment-refund-service-clean-v2: 59128075-8cd8a929-11ba-4b3b-aa61-05e21c66686a
+    ../postman/collections/[Contract] cse-payment-refund-service-clean-v2: 59128075-f1215f11-10ce-477d-a2bd-4daf2d4c2668
+  environments:
+    ../postman/environments/prod.postman_environment.json: 59128075-f3059fe2-6d06-42a2-adc1-ca0fae590100
+    ../postman/environments/stage.postman_environment.json: 59128075-517d397e-8bff-4195-a3d4-704350859bdf
