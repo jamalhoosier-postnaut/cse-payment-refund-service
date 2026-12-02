@@ -31,7 +31,7 @@ jobs:
         uses: postman-cs/postman-bootstrap-action@v0
         with:
           project-name: cse-payment-refund-service-v1
-          workspace-team-id: '278988'
+          workspace-team-id: '278983'
           domain: payments
           domain-code: PAY
           requester-email: jamal.hoosier@postman.com
@@ -55,3 +55,4 @@ jobs:
           postman-api-key: ${{ secrets.POSTMAN_API_KEY }}
           postman-access-token: ${{ steps.postman_token.outputs.token }}
           github-token: ${{ github.token }}
+
