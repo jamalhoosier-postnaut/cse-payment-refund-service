@@ -17,45 +17,40 @@ jobs:
       - name: Confirm spec exists
         run: |
           ls -la specs
-          test -f specs/openapi.yaml && echo "✅ Found specs/openapi.yaml"
+          test -f specs/openapi.yaml && echo "Found specs/openapi.yaml"
 
-      - name: Bootstrap (workspace + Spec Hub + collections + environments)
+      - name: Mint fresh Postman access token
+        id: postman_token
+        uses: postman-cs/postman-resolve-service-token-action@v2
+        with:
+          postman-api-key: ${{ secrets.POSTMAN_API_KEY }}
+          postman-region: us
+
+      - name: Bootstrap (workspace + Spec Hub + collections)
         id: bootstrap
         uses: postman-cs/postman-bootstrap-action@v0
         with:
-          # Fresh workspace name guarantees clean mock/monitor creation
           project-name: cse-payment-refund-service-v1
-
           domain: payments
           domain-code: PAY
           requester-email: jamal.hoosier@postman.com
-
-          # Public repo: fetch spec directly
-          spec-url: https://raw.githubusercontent.com/jamal.hoosier-postnaut/cse-payment-refund-service/main/specs/openapi.yaml
-
-          environments-json: '["prod","stage"]'
-          system-env-map-json: '{}'
+          spec-url: https://raw.githubusercontent.com/jamalhoosier-postnaut/cse-payment-refund-service/main/specs/openapi.yaml
           governance-mapping-json: '{}'
-
           postman-api-key: ${{ secrets.POSTMAN_API_KEY }}
-          postman-access-token: ${{ secrets.POSTMAN_ACCESS_TOKEN }}
-          github-token: ${{ secrets.GH_PAT }}
+          postman-access-token: ${{ steps.postman_token.outputs.token }}
+          github-token: ${{ github.token }}
 
       - name: Repo Sync (export + mock + monitor)
         uses: postman-cs/postman-repo-sync-action@v0
         with:
           project-name: cse-payment-refund-service-v1
           workspace-id: ${{ steps.bootstrap.outputs.workspace-id }}
-
           baseline-collection-id: ${{ steps.bootstrap.outputs.baseline-collection-id }}
           smoke-collection-id: ${{ steps.bootstrap.outputs.smoke-collection-id }}
           contract-collection-id: ${{ steps.bootstrap.outputs.contract-collection-id }}
-
           environments-json: '["prod","stage"]'
           env-runtime-urls-json: '{"prod":"https://payments-api.example.com","stage":"https://payments-stage.example.com"}'
-
           generate-ci-workflow: false
-
           postman-api-key: ${{ secrets.POSTMAN_API_KEY }}
-          postman-access-token: ${{ secrets.POSTMAN_ACCESS_TOKEN }}
-          github-token: ${{ secrets.GH_PAT }}
+          postman-access-token: ${{ steps.postman_token.outputs.token }}
+          github-token: ${{ github.token }}
